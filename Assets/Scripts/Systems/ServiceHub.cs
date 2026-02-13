@@ -20,7 +20,7 @@ public class ServiceHub : MonoBehaviour
     [SerializeField] private UIManager uIManager;
 
     public GameStateManager GameState => gameStateManager;
-    //public UIManager ? => uIManager;
+    public UIManager UI => uIManager;
 
     private void Awake()
     {

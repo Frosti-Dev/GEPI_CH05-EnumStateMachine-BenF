@@ -6,12 +6,14 @@ public enum GameState
     Init,
     MainMenu,
     Gameplay,
-    Paused
+    Paused,
+    Options,
+    GameOver
 }
 
 public class GameStateManager : MonoBehaviour
 {
-    private UIManager uiManager;
+    public UIManager uiManager;
     public GameState currentState {  get; private set; }
 
     public GameState previousState { get; private set; }
@@ -76,6 +78,18 @@ public class GameStateManager : MonoBehaviour
 
                 uiManager.ShowPausedUI();
                 break;
+
+            case GameState.Options:
+                Time.timeScale = 0f;
+
+                uiManager.ShowOptionsUI();
+                break;
+
+            case GameState.GameOver:
+                Time.timeScale = 0f;
+
+                uiManager.ShowGameOverUI();
+                break;
         }
     }
 
@@ -101,5 +115,28 @@ public class GameStateManager : MonoBehaviour
 
             SetState(GameState.Paused);
         }
+    }
+
+    public void GameOver()
+    {
+        if (currentState == GameState.Gameplay)
+        {
+            SetState(GameState.GameOver);
+        }
+    }
+
+    public void MainMenuButton()
+    {
+        SetState(GameState.MainMenu);
+    }
+
+    public void OptionButton()
+    {
+        SetState(GameState.Options);
+    }
+
+    public void ResumeButton()
+    {
+        SetState(previousState);
     }
 }
